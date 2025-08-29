@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.RegisterView"
+  displayBlock="true">
+  <Page title="RegisterView" enableScrolling="true">
+    <content>
+      <Page id="page_jyup4tqy" title="Register">
+        <form:SimpleForm id="simpleform_0rmunwg9" editable="true" layout="ResponsiveGridLayout">
+          <Label id="label_vsc974qw" text="Username"/>
+          <Input id="input_yyayxaf1" placeholder="Username" value="{/username}"/>
+          <Label id="label_bnygx4uf" text="E-mail address"/>
+          <Input id="input_0zrnthlg" placeholder="E-mail address" value="{/e-mailaddress}"/>
+          <Label id="label_mzafv693" text="Password"/>
+          <Input id="input_nda5q7d5" placeholder="Password" value="{/password}"/>
+          <Label id="label_y0kfryel" text="Confirm Password"/>
+          <Input id="input_l4s40816" placeholder="Confirm Password" value="{/confirmpassword}"/>
+          <Label id="label_z001pck6" text="Gender"/>
+          <Button id="button_r81np4nd" text="Let" type="Emphasized"/>
+        </form:SimpleForm>
+      </Page>
+    </content>
+  </Page>
+</mvc:View>

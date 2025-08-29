@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="RegisterView">
+    <Title>Register Account</Title>
+    <MatrixLayout id="LayoutRoot" rowCount="auto" colCount="1">
+      <MatrixHeadData rowSpan="1" colSpan="1" />
+      <MatrixLayoutCell row="1" col="1">
+        <FlowLayout id="HeaderContainer" vAlign="top" hAlign="center" padding="large" backgroundDesign="fill_dark" width="100%">
+          <TextView id="LogoText" text="Jain Mitra" design="display1" semanticColor="white" width="100%" hAlign="center" />
+          <TextView id="HeaderTitle" text="Connect with friends!" design="h2" semanticColor="white" wrapping="true" width="100%" hAlign="center" />
+          <TextView id="HeaderDescription" text="Share what's new and life moments with your friends." design="standard" semanticColor="white" wrapping="true" width="100%" hAlign="center" />
+        </FlowLayout>
+      </MatrixLayoutCell>
+
+      <MatrixHeadData rowSpan="1" colSpan="1" />
+      <MatrixLayoutCell row="2" col="1" padding="large">
+        <FlowLayout id="ContentContainer" orientation="vertical" hAlign="left" padding="medium" width="100%">
+          <TextView id="RegisterTitle" text="Register" design="display1" />
+          <TextView id="RegisterSubtitle" text="Create your Jain Mitra Account!" design="h3" />
+
+          <FormContainer id="RegisterForm" colCount="1" width="100%">
+            <FormElement id="UsernameElement" labelFor="UsernameInput">
+              <Label id="UsernameLabel" text="Username" />
+              <InputField id="UsernameInput" value="{/registerData/username}" width="100%" />
+            </FormElement>
+            <FormElement id="EmailElement" labelFor="EmailInput">
+              <Label id="EmailLabel" text="E-mail address" />
+              <InputField id="EmailInput" value="{/registerData/email}" width="100%" />
+            </FormElement>
+            <FormElement id="PasswordElement" labelFor="PasswordInput">
+              <Label id="PasswordLabel" text="Password" />
+              <InputField id="PasswordInput" value="{/registerData/password}" width="100%" type="password" />
+            </FormElement>
+            <FormElement id="ConfirmPasswordElement" labelFor="ConfirmPasswordInput">
+              <Label id="ConfirmPasswordLabel" text="Confirm Password" />
+              <InputField id="ConfirmPasswordInput" value="{/registerData/confirmPassword}" width="100%" type="password" />
+            </FormElement>
+            <FormElement id="GenderElement" labelFor="GenderDropdown">
+              <Label id="GenderLabel" text="Gender" />
+              <DropDownByIndex id="GenderDropdown" selectedKey="{/registerData/gender}" width="100%">
+                <items>
+                  <Collection id="GenderOptions">
+                    <DropDownByIndexItem key="" value="Gender" />
+                    <DropDownByIndexItem key="M" value="Male" />
+                    <DropDownByIndexItem key="F" value="Female" />
+                    <DropDownByIndexItem key="O" value="Other" />
+                  </Collection>
+                </items>
+              </DropDownByIndex>
+            </FormElement>
+          </FormContainer>
+
+          <FlowLayout id="TermsAndConditionsWrapper" orientation="horizontal" hAlign="left" width="100%">
+            <CheckBox id="AgreeTermsCheckbox" checked="{/registerData/agreeTerms}" />
+            <FlowLayout id="TermsTextContainer" orientation="horizontal" hAlign="left" vAlign="center" wrapping="true" paddingLeft="small">
+              <TextView id="TermsPrefix" text="By creating your account, you agree to our " design="standard" />
+              <Link id="TermsOfUseLink" text="Terms of Use" semanticColor="standard" onAction="onActionTermsOfUseLink" />
+              <TextView id="AndSeparator" text=" &amp; " design="standard" />
+              <Link id="PrivacyPolicyLink" text="Privacy Policy" semanticColor="standard" onAction="onActionPrivacyPolicyLink" />
+            </FlowLayout>
+          </FlowLayout>
+
+          <Button id="LetsGoButton" text="Let's Go !" design="emphasized" width="100%" onAction="onActionLetsGo" />
+
+        </FlowLayout>
+      </MatrixLayoutCell>
+    </MatrixLayout>
+  </View>
+  <Controller name="RegisterViewController">
+    <Methods>
+      <Method name="onActionLetsGo">
+        <Parameters />
+        <Source>
+          
+        </Source>
+      </Method>
+      <Method name="onActionTermsOfUseLink">
+        <Parameters />
+        <Source>
+          
+        </Source>
+      </Method>
+      <Method name="onActionPrivacyPolicyLink">
+        <Parameters />
+        <Source>
+          
+        </Source>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>
