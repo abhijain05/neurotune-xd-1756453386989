@@ -1,29 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <mvc:View xmlns:mvc="sap.ui.core.mvc"
-  xmlns="sap.m"
-  xmlns:layout="sap.ui.layout"
-  xmlns:form="sap.ui.layout.form"
-  xmlns:core="sap.ui.core"
-  xmlns:richtexteditor="sap.ui.richtexteditor"
-  xmlns:viz="sap.viz.ui5"
-  controllerName="preview.app.controller.RegisterView"
-  displayBlock="true">
-  <Page title="RegisterView" enableScrolling="true">
-    <content>
-      <Page id="page_jyup4tqy" title="Register">
-        <form:SimpleForm id="simpleform_0rmunwg9" editable="true" layout="ResponsiveGridLayout">
-          <Label id="label_vsc974qw" text="Username"/>
-          <Input id="input_yyayxaf1" placeholder="Username" value="{/username}"/>
-          <Label id="label_bnygx4uf" text="E-mail address"/>
-          <Input id="input_0zrnthlg" placeholder="E-mail address" value="{/e-mailaddress}"/>
-          <Label id="label_mzafv693" text="Password"/>
-          <Input id="input_nda5q7d5" placeholder="Password" value="{/password}"/>
-          <Label id="label_y0kfryel" text="Confirm Password"/>
-          <Input id="input_l4s40816" placeholder="Confirm Password" value="{/confirmpassword}"/>
-          <Label id="label_z001pck6" text="Gender"/>
-          <Button id="button_r81np4nd" text="Let" type="Emphasized"/>
-        </form:SimpleForm>
-      </Page>
-    </content>
-  </Page>
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	controllerName="converted.registerview.controller.RegisterView"
+	displayBlock="true"
+          xmlns:commons="sap.ui.commons"
+          xmlns:core="sap.ui.core">
+	<Page title="Register Account" enableScrolling="true">
+		<content>
+			<layout:Grid id="layoutGrid" hAlign="Center" width="100%">
+				<layout:content>
+					<layout:Grid id="headerContainer" width="100%" backgroundDesign="FillDark"
+						background="#9A0007" height="150px">
+						<layout:content>
+							<Text text="Jain Mitra" design="Display1" semanticColor="White"
+								width="100%" id="logoText" textAlign="Center" />
+							<Text text="Connect with friends!" design="H2" semanticColor="White"
+								wrapping="true" width="100%" id="headerTitle" textAlign="Center" />
+							<Text text="Share what's new and life moments with your friends."
+								design="Standard" semanticColor="White" wrapping="true" width="100%"
+								id="headerDescription" textAlign="Center" />
+						</layout:content>
+					</layout:Grid>
+					<form:SimpleForm id="registerForm" layout="ResponsiveGridLayout"
+						editable="true" width="700px" maxContainerCols="1">
+						<form:content>
+							<Title text="Register" design="Display1" id="registerTitle" />
+							<Title text="Create your Jain Mitra Account!" design="H3"
+								id="registerSubtitle" />
+							<Label text="Username" id="usernameLabel" />
+							<Input id="usernameInput" placeholder="Username" value="{registerData>/username}" />
+							<Label text="E-mail address" id="emailLabel" />
+							<Input id="emailInput" placeholder="E-mail address" value="{registerData>/email}" />
+							<Label text="Password" id="passwordLabel" />
+							<Input id="passwordInput" placeholder="Password" type="Password" value="{registerData>/password}" />
+							<Label text="Confirm Password" id="confirmPasswordLabel" />
+							<Input id="confirmPasswordInput" placeholder="Confirm Password" type="Password" value="{registerData>/confirmPassword}" />
+							<Label text="Gender" id="genderLabel" />
+							<Select id="genderDropdown" selectedKey="{registerData>/gender}">
+								<core:Item key="M" text="Male" />
+								<core:Item key="F" text="Female" />
+								<core:Item key="O" text="Other" />
+							</Select>
+							<CheckBox id="agreeTermsCheckbox" text="By creating your account, you agree to our Terms of Use &amp; Privacy Policy" checked="{registerData>/agreeTerms}" />
+							<Button id="letsGoButton" text="Let's Go!" type="Emphasized" press=".onLetsGoPress" />
+						</form:content>
+					</form:SimpleForm>
+				</layout:content>
+			</layout:Grid>
+		</content>
+	</Page>
 </mvc:View>
